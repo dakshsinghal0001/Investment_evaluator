@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StartupIQ — Built for Indian Founders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">Startup<span>IQ</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#stats">Stats</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline" onclick="openModal('loginModal')">Login</button>
+    <button class="btn-primary" onclick="openModal('registerModal')">Register</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <span class="badge">🇮🇳 Built for Indian Founders</span>
+    <h1 class="hero-title">Turn Your Idea Into<br><span class="gradient-text">A Real Startup</span></h1>
+    <p class="hero-sub">AI-powered tools to estimate investment, plan your team, and find funding — all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary large" onclick="scrollTo('tools')">Explore Tools</button>
+      <button class="btn-ghost large" onclick="openModal('registerModal')">Get Started Free</button>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+  <h2 class="section-title">AI-Powered <span class="gradient-text">Tools</span></h2>
+  <p class="section-sub">Describe your startup idea and let AI do the heavy lifting</p>
+  <div class="cards-grid">
+
+    <div class="card card-cyan">
+      <div class="card-icon">💰</div>
+      <h3>Investment Calculator</h3>
+      <p>Get a realistic cost breakdown for your startup — from MVP to full launch.</p>
+      <button class="card-btn" onclick="openTool('investment')">Calculate Now</button>
+    </div>
+
+    <div class="card card-purple">
+      <div class="card-icon">👨‍💻</div>
+      <h3>Labour Estimator</h3>
+      <p>Find out exactly what team you need, roles, salaries, and hiring order.</p>
+      <button class="card-btn" onclick="openTool('labour')">Estimate Team</button>
+    </div>
+
+    <div class="card card-orange">
+      <div class="card-icon">🏦</div>
+      <h3>Capital Sources</h3>
+      <p>Discover the best funding options — VCs, angel investors, govt schemes & more.</p>
+      <button class="card-btn" onclick="openTool('capital')">Find Funding</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h4>Describe Your Idea</h4><p>Type your startup concept in plain language — no jargon needed.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step"><div class="step-num">02</div><h4>AI Analyzes</h4><p>Gemini AI processes your idea and generates structured insights.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step"><div class="step-num">03</div><h4>Get Results</h4><p>Receive investment estimates, team plans, and funding roadmaps instantly.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">Startup<span>IQ</span></div>
+  <p>Built with ❤️ for Indian Founders · Powered by Gemini AI</p>
+  <p class="footer-links"><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></p>
+</footer>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOut(event,'loginModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>Welcome Back</h2>
+    <p class="modal-sub">Login to access your saved ideas</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()" />
+    </div>
+    <button class="btn-primary full" onclick="login()">Login</button>
+    <p class="modal-switch">No account? <span onclick="switchModal('loginModal','registerModal')">Register here</span></p>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+</div>
+
+<!-- ===== REGISTER MODAL ===== -->
+<div class="modal-overlay" id="registerModal" onclick="closeModalOut(event,'registerModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h2>Create Account</h2>
+    <p class="modal-sub">Join 12,000+ Indian founders</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="Your Name" />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="regPass" placeholder="Min 6 characters" onkeydown="if(event.key==='Enter')register()" />
+    </div>
+    <button class="btn-primary full" onclick="register()">Create Account</button>
+    <p class="modal-switch">Already have account? <span onclick="switchModal('registerModal','loginModal')">Login</span></p>
+    <div id="registerMsg" class="msg"></div>
+  </div>
+</div>
+
+<!-- ===== TOOL MODAL ===== -->
+<div class="modal-overlay" id="toolModal" onclick="closeModalOut(event,'toolModal')">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('toolModal')">✕</button>
+    <h2 id="toolTitle">Tool</h2>
+    <p class="modal-sub" id="toolSub">Describe your startup idea below</p>
+    <div class="form-group">
+      <label id="toolLabel1">Startup Idea</label>
+      <textarea id="toolInput1" rows="3" placeholder="e.g. An app that connects local farmers directly to city consumers in India"></textarea>
+    </div>
+    <div class="form-group" id="toolField2" style="display:none">
+      <label id="toolLabel2">Stage</label>
+      <select id="toolInput2">
+        <option value="idea">Idea Stage</option>
+        <option value="mvp">MVP Stage</option>
+        <option value="growth">Growth Stage</option>
+      </select>
+    </div>
+    <div class="form-group" id="toolField3" style="display:none">
+      <label id="toolLabel3">Funding Amount Needed</label>
+      <input type="text" id="toolInput3" placeholder="e.g. ₹10 lakhs" />
+    </div>
+    <button class="btn-primary full" onclick="runTool()" id="toolRunBtn">
+      <span id="toolBtnText">Generate with AI ✨</span>
+    </button>
+    <div id="toolResult" class="tool-result"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
